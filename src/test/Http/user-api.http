@@ -1,0 +1,122 @@
+### تسجيل الدخول لمستخدم Staff
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "123@123.123",
+  "password": "123"
+}
+> {%
+client.global.set("token", response.body.token);
+%}
+
+
+### تسجيل مستخدم من نوع Admin
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "محمد",
+  "lastName": "علي",
+  "email": "123@123.123",
+  "phone": "123456789",
+  "password": "123",
+  "roleName": "ADMIN",
+  "positionTitle": "Salon Manager",
+  "officePhone": "987654321",
+  "notes": "Main admin for branch X"
+}
+
+###
+
+### تسجيل مستخدم من نوع SupportTeam
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "أحمد",
+  "lastName": "خالد",
+  "email": "ahmed.support@barber.com",
+  "phone": "123456788",
+  "password": "securePassword123",
+  "roleName": "SUPPORT_TEAM",
+  "department": "Customer Support",
+  "supportLevel": "Level 1",
+  "expertise": "Booking Issues"
+}
+
+###
+
+### تسجيل مستخدم من نوع Staff
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "يوسف",
+  "lastName": "حسن",
+  "email": "youssef.staff@barber.com",
+  "phone": "123456787",
+  "password": "securePassword123",
+  "roleName": "STAFF",
+  "jobTitle": "Barber",
+  "salary": 2500.0,
+  "workDays": "Mon,Tue,Wed,Fri",
+  "shiftStart": "09:00",
+  "shiftEnd": "17:00",
+  "bio": "Experienced barber with 5 years in the industry"
+}
+
+###
+
+### تسجيل مستخدم من نوع Customer
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "سارة",
+  "lastName": "محمود",
+  "email": "sarah.customer@barber.com",
+  "phone": "123456786",
+  "password": "securePassword123",
+  "roleName": "CUSTOMER",
+  "dateOfBirth": "1990-05-15",
+  "gender": "Female",
+  "preferredContactMethod": "Email",
+  "notes": "Regular customer"
+}
+
+#####
+POST http://localhost:8080/api/users/forgot-password?email=madmounmanager@gmail.com
+
+####
+POST http://localhost:8080/api/users/update-password?token=b21bc09d-2652-458d-afec-930c4dfacd75&newPassword=123
+
+
+### تحديث ملف شخصي لـ Admin
+PUT http://localhost:8080/api/users/profile
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "firstName": "bilal",
+  "lastName": "علي",
+  "email": "123@123.123",
+  "phone": "987654321",
+  "positionTitle": "Senior Salon Manager",
+  "officePhone": "123456789",
+  "notes": "Updated admin profile for branch X"
+}
+
+
+####
+GET http://localhost:8080/api/users/profile?id=1
+Authorization: Bearer {{token}}
+
+###
+GET http://localhost:8080/api/users/get/all?page=0&size=10&sortBy=createdAt&sortDir=desc
+Authorization: Bearer {{token}}
+
+###
+GET http://localhost:8080/api/users/stats
+Authorization: Bearer {{token}}
+

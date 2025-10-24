@@ -1,0 +1,57 @@
+### تسجيل الدخول لمستخدم Staff
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "123@123.123",
+  "password": "123"
+}
+> {%
+client.global.set("token", response.body.token);
+%}
+
+### إنشاء صالون
+POST http://localhost:8080/api/salons
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Luxury Barber",
+  "address": "Main Street 12",
+  "city": "Istanbul",
+  "phone": "+905551234567",
+  "email": "luxury@barber.com",
+  "description": "Top class men's grooming salon"
+}
+
+### تحديث صالون
+PUT http://localhost:8080/api/salons/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Luxury Barber Elite",
+  "address": "New Avenue 22",
+  "active": true
+}
+
+### عرض كل الصالونات
+GET http://localhost:8080/api/salons?page=0&size=5&sortBy=createdAt&sortDir=desc
+Authorization: Bearer {{token}}
+
+### عرض صالون واحد
+GET http://localhost:8080/api/salons/1
+Authorization: Bearer {{token}}
+
+### حذف صالون
+DELETE http://localhost:8080/api/salons/1
+Authorization: Bearer {{token}}
+
+### إحصائيات الصالونات
+GET http://localhost:8080/api/salons/stats
+Authorization: Bearer {{token}}
+
+
+### activate or deactivate
+PATCH http://localhost:8080/api/salons/1/toggle-activation
+Authorization: Bearer {{token}}

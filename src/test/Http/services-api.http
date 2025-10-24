@@ -1,0 +1,55 @@
+### تسجيل الدخول لمستخدم Staff
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "123@123.123",
+  "password": "123"
+}
+> {%
+client.global.set("token", response.body.token);
+%}
+
+### إنشاء خدمة جديدة داخل صالون
+POST http://localhost:8080/api/services/salon/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Men Haircut",
+  "description": "Professional haircut service for men.",
+  "price": 120,
+  "durationInMinutes": 45,
+  "active": true
+}
+
+### تحديث خدمة
+PUT http://localhost:8080/api/services/11
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "price": 150,
+  "durationInMinutes": 60
+}
+
+### عرض كل الخدمات
+GET http://localhost:8080/api/services?page=0&size=10
+Authorization: Bearer {{token}}
+
+### عرض الخدمات في صالون معين
+GET http://localhost:8080/api/services/salon/11
+Authorization: Bearer {{token}}
+
+### عرض خدمة واحدة
+GET http://localhost:8080/api/services/11
+Authorization: Bearer {{token}}
+
+### حذف خدمة
+DELETE http://localhost:8080/api/services/3
+Authorization: Bearer {{token}}
+
+### إحصائيات الخدمات
+GET http://localhost:8080/api/services/stats
+Authorization: Bearer {{token}}
+
