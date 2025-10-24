@@ -19,7 +19,7 @@ import lombok.NoArgsConstructor;
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Admin extends User {
 
-    private String positionTitle;    // مثل "Salon Manager" أو "System Admin"
+    private String positionTitle;
     private String officePhone;
     private String notes;
 

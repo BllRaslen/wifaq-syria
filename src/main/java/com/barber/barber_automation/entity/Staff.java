@@ -11,6 +11,8 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "staff")
@@ -21,21 +23,19 @@ import java.time.LocalTime;
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Staff extends User {
 
-    // 🔹 علاقة مع الصالون
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "salon_id")
-    private Salon salon;
-
-    private String jobTitle;          // مصفف شعر - حلاق رجالي - خبيرة تجميل
-    private double salary;            // الراتب الشهري
-    private String workDays;          // مثلاً: "Mon,Tue,Wed,Fri"
-    private LocalTime shiftStart;     // بداية الدوام
-    private LocalTime shiftEnd;       // نهاية الدوام
-    private boolean available = true; // متاح للحجوزات الآن؟
+    private String jobTitle;
+    private String workDays;
+    private LocalTime shiftStart;
+    private LocalTime shiftEnd;
+    private boolean available = true;
 
     private LocalDate hireDate = LocalDate.now();
+    private String bio;
 
-    private String bio;               // سيرة مختصرة عن الخبرة
+    // ✅ هذا الموظف لديه العديد من السيمينارات
+    @OneToMany(mappedBy = "staff", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Seminar> seminars = new ArrayList<>();
+
 
     @Override
     public String getDisplayInfo() {
@@ -45,7 +45,6 @@ public class Staff extends User {
     @Override
     public void populateFromDto(UserRegistrationDto dto) {
         this.setJobTitle(dto.getJobTitle());
-        this.setSalary(dto.getSalary());
         this.setWorkDays(dto.getWorkDays());
         this.setShiftStart(dto.getShiftStart() != null ? LocalTime.parse(dto.getShiftStart()) : null);
         this.setShiftEnd(dto.getShiftEnd() != null ? LocalTime.parse(dto.getShiftEnd()) : null);
@@ -59,9 +58,6 @@ public class Staff extends User {
         }
         if (dto.getJobTitle() != null) {
             this.setJobTitle(dto.getJobTitle());
-        }
-        if (dto.getSalary() != null) {
-            this.setSalary(dto.getSalary());
         }
         if (dto.getWorkDays() != null) {
             this.setWorkDays(dto.getWorkDays());

@@ -19,21 +19,18 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-public class Customer extends User {
+public class Student extends User {
 
-    private int loyaltyPoints = 0;        // نقاط الولاء
-    private LocalDate dateOfBirth;
-    private String gender;                // Male / Female / Other
-    private String preferredContactMethod; // Email / SMS / WhatsApp
-    private String notes;                 // ملاحظات داخلية
+
+    private String preferredContactMethod;
+    private String notes;
 
     @Override
     public String getDisplayInfo() {
-        return "Customer: " + getFullName() + " (" + preferredContactMethod + ")";
+        return "Student: " + getFullName() + " (" + preferredContactMethod + ")";
     }
 
     public void populateFromDto(UserRegistrationDto dto) {
-        this.setDateOfBirth(dto.getDateOfBirth() != null ? LocalDate.parse(dto.getDateOfBirth()) : null);
         this.setGender(dto.getGender());
         this.setPreferredContactMethod(dto.getPreferredContactMethod());
         this.setNotes(dto.getNotes());
@@ -41,9 +38,6 @@ public class Customer extends User {
 
     @Override
     public void populateFromDto(UserUpdateDto dto) {
-        if (dto.getDateOfBirth() != null) {
-            this.setDateOfBirth(LocalDate.parse(dto.getDateOfBirth()));
-        }
         if (dto.getGender() != null) {
             this.setGender(dto.getGender());
         }

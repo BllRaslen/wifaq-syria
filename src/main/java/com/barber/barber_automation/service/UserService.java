@@ -33,7 +33,7 @@ public class UserService {
             case "ADMIN" -> new Admin();
             case "STAFF" -> new Staff();
             case "SUPPORT_TEAM" -> new SupportTeam();
-            default -> new Customer();
+            default -> new Student();
         };
 
         Role role = roleRepository.findByName(dto.getRoleName().toUpperCase())
@@ -43,6 +43,8 @@ public class UserService {
         user.setEmail(dto.getEmail());
         user.setPhone(dto.getPhone());
         user.setPasswordHash(passwordEncoder.encode(dto.getPassword()));
+        user.setGender(dto.getGender());
+        user.setDateOfBirth(dto.getDateOfBirth());
         user.setRole(role);
 
         user.populateFromDto(dto);
@@ -116,6 +118,21 @@ public class UserService {
         if (dto.getLastName() != null) {
             user.setLastName(dto.getLastName());
         }
+        if (dto.getGender() != null) {
+            user.setGender(dto.getGender());
+        }
+        if (dto.getDateOfBirth() != null) {
+            user.setDateOfBirth(dto.getDateOfBirth());
+        }
+        if (dto.getCity() != null) {
+            user.setCity(dto.getCity());
+        }
+        if (dto.getCountry() != null) {
+            user.setCountry(dto.getCountry());
+        }
+        if (dto.getAddress() != null) {
+            user.setAddress(dto.getAddress());
+        }
         if (dto.getEmail() != null) {
             if (!dto.getEmail().equals(email)) {
                 user.setEmail(dto.getEmail());
@@ -181,7 +198,7 @@ public class UserService {
         stats.put("disabledUsers", disabledUsers);
         stats.put("admins", totalAdmins);
         stats.put("staff", totalStaff);
-        stats.put("customers", totalCustomers);
+        stats.put("students", totalCustomers);
         stats.put("supportTeam", totalSupport);
 
         return stats;

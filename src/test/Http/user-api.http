@@ -18,13 +18,14 @@ Content-Type: application/json
 {
   "firstName": "محمد",
   "lastName": "علي",
-  "email": "123@123.123",
+  "email": "123@12e3.123",
   "phone": "123456789",
   "password": "123",
-  "roleName": "ADMIN",
+  "roleName": "STUDENT",
   "positionTitle": "Salon Manager",
   "officePhone": "987654321",
-  "notes": "Main admin for branch X"
+  "notes": "Main admin for branch X",
+  "gender": "E"
 }
 
 ###
@@ -40,7 +41,7 @@ Content-Type: application/json
   "phone": "123456788",
   "password": "securePassword123",
   "roleName": "SUPPORT_TEAM",
-  "department": "Customer Support",
+  "department": "Student Support",
   "supportLevel": "Level 1",
   "expertise": "Booking Issues"
 }

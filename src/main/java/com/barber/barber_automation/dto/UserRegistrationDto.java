@@ -1,6 +1,14 @@
 package com.barber.barber_automation.dto;
 
+import com.barber.barber_automation.entity.Seminar;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.OneToMany;
 import lombok.Data;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 public class UserRegistrationDto {
@@ -10,6 +18,8 @@ public class UserRegistrationDto {
     private String phone;
     private String password;
     private String roleName; // ADMIN, STAFF, CUSTOMER
+    private String gender;
+    private LocalDate dateOfBirth;
 
     // حقول خاصة بـ Admin
     private String positionTitle;
@@ -21,16 +31,17 @@ public class UserRegistrationDto {
     private String supportLevel;
     private String expertise;
 
-    // حقول خاصة بـ Staff
     private String jobTitle;
-    private double salary;
     private String workDays;
-    private String shiftStart; // نص لأن LocalTime يحتاج تحويل
+    private String shiftStart;
     private String shiftEnd;
+    private boolean available = true;
+    private LocalDate hireDate = LocalDate.now();
     private String bio;
+    private List<Seminar> seminars = new ArrayList<>();
 
-    // حقول خاصة بـ Customer
-    private String dateOfBirth; // نص لأن LocalDate يحتاج تحويل
-    private String gender;
+    // حقول خاصة بـ Student
     private String preferredContactMethod;
+    private String StudentNotes;
+
 }
